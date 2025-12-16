@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1 class="text-gradient">Welcome, Admin</h1>
+    <p>오늘의 매칭 현황을 확인하세요.</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="dashboard-grid">
+    <div class="glass-card stat-card">
+        <div class="stat-value">128</div>
+        <div class="stat-label">Total Members</div>
+    </div>
+    <div class="glass-card stat-card">
+        <div class="stat-value">15</div>
+        <div class="stat-label">Pending Matches</div>
+    </div>
+    <div class="glass-card stat-card">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Dating Success</div>
+    </div>
+</div>
+
+<!-- Recent Profiles -->
+<h3>최근 등록된 회원</h3>
+<div class="gallery-grid" style="margin-top: 1rem;">
+    <!-- Demo Card -->
+    <div class="glass-card profile-card">
+        <div class="profile-img-container">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=60"
+                class="profile-img">
+        </div>
+        <div class="profile-info">
+            <div class="profile-name">박지수 (28)</div>
+            <div class="profile-meta">판교 IT 개발자 · ENFP</div>
+            <div class="tags">
+                <span class="tag">#캠핑러</span>
+                <span class="tag">#자기관리</span>
+            </div>
+        </div>
+    </div>
+    <div class="glass-card profile-card">
+        <div class="profile-img-container">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60"
+                class="profile-img">
+        </div>
+        <div class="profile-info">
+            <div class="profile-name">김시연 (31)</div>
+            <div class="profile-meta">강남구 약사 · ISTJ</div>
+            <div class="tags">
+                <span class="tag">#독서</span>
+                <span class="tag">#재테크</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

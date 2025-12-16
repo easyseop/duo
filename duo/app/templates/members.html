@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>회원 관리</h2>
+    <div class="actions">
+        <button class="btn btn-primary" onclick="openAddMemberModal()">+ 회원 추가</button>
+    </div>
+</div>
+
+<div class="inventory-layout">
+    {% block content %}
+    <div class="page-header">
+        <h2 class="text-gradient">회원 갤러리</h2>
+        <div class="actions">
+            <button class="btn btn-primary" onclick="openAddMemberModal()">+ 회원 추가</button>
+        </div>
+    </div>
+
+    <!-- Filters (Horizontal Glass Bar) -->
+    <div class="glass-card" style="margin-bottom: 2rem; padding: 1.5rem;">
+        <form id="filterForm" method="GET" action="/members"
+            style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+            <div class="filter-group" style="margin-bottom: 0;">
+                <label style="margin-bottom: 0.5rem; display: block; font-size: 0.9rem; color: #666;">성별</label>
+                <select name="gender" class="btn btn-outline" style="padding: 8px 16px;">
+                    <option value="">전체 성별</option>
+                    <option value="Male">남성</option>
+                    <option value="Female">여성</option>
+                </select>
+            </div>
+            <div class="filter-group" style="margin-bottom: 0;">
+                <label style="margin-bottom: 0.5rem; display: block; font-size: 0.9rem; color: #666;">상태</label>
+                <select name="status" class="btn btn-outline" style="padding: 8px 16px;">
+                    <option value="">전체 상태</option>
+                    <option value="active">활동중</option>
+                    <option value="matching">매칭중</option>
+                    <option value="dating">교제중</option>
+                    <option value="suspended">휴면/정지</option>
+                </select>
+            </div>
+            <div class="filter-group" style="flex: 1; margin-bottom: 0;">
+                <label style="margin-bottom: 0.5rem; display: block; font-size: 0.9rem; color: #666;">검색</label>
+                <input type="text" name="q" placeholder="이름, 직업, 태그 검색..." class="btn btn-outline"
+                    style="width: 100%; text-align: left; cursor: text;">
+            </div>
+            <button type="submit" class="btn btn-primary">필터 적용</button>
+        </form>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid">
+        {% for member in members %}
+        <div class="glass-card profile-card">
+            <div class="profile-img-container">
+                {% if member.photo_url %}
+                <img src="{{ member.photo_url }}" class="profile-img">
+                {% else %}
+                <div
+                    style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#eee; color:#ccc;">
+                    NO PHOTO</div>
+                {% endif %}
+
+                <div style="position: absolute; top: 10px; right: 10px;">
+                    <span class="badge {{ member.status.value }}">{{ member.status.value }}</span>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-name">{{ member.name }} <span
+                        style="font-size: 0.9rem; color: #888; font-weight: 400;">({{ member.age }})</span></div>
+                <div class="profile-meta">{{ member.location }} · {{ member.job }}</div>
+                <div class="profile-meta" style="margin-top: 4px; font-size: 0.85rem;">{{ member.mbti or '' }}</div>
+
+                <div class="tags">
+                    {% for tag in member.tags %}
+                    <span class="tag">#{{ tag }}</span>
+                    {% endfor %}
+                </div>
+
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <a href="/members/{{ member.id }}" class="btn btn-outline"
+                        style="flex: 1; text-align: center; font-size: 0.9rem;">상세보기</a>
+                    {% if member.status.value == 'active' %}
+                    <button class="btn btn-primary" style="flex: 1; font-size: 0.9rem;">매칭</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>회원 추가</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Step 1: Photo Upload -->
+                <div id="step1">
+                    <div class="upload-area">
+                        <input type="file" id="photoInput" accept="image/*" hidden onchange="handleFileSelect(event)">
+                        <button class="btn btn-outline" onclick="document.getElementById('photoInput').click()">📸 사진
+                            업로드</button>
+                        <p class="text-sm text-secondary">프로필 사진을 먼저 등록해주세요.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details Form -->
+                <div id="step2" style="display: none;">
+                    <div class="photo-preview">
+                        <img id="previewImg" src="" alt="Preview">
+                    </div>
+                    <form id="addMemberForm" onsubmit="submitMember(event)">
+                        <input type="hidden" id="photoUrl" name="photo_url">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>이름 (실명)</label>
+                                <input type="text" name="name" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>닉네임</label>
+                                <input type="text" name="nickname" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>나이</label>
+                                <input type="number" name="age" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>성별</label>
+                                <select name="gender" class="form-control">
+                                    <option value="남성">남성</option>
+                                    <option value="여성">여성</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>직업</label>
+                                <input type="text" name="job" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>지역</label>
+                                <input type="text" name="location" required class="form-control">
+                            </div>
+                            <!-- New Fields -->
+                            <div class="form-group">
+                                <label>키 (cm)</label>
+                                <input type="number" name="height" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>이상형</label>
+                                <input type="text" name="ideal_type" placeholder="예: 키 180이상, 연하 선호"
+                                    class="form-control">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary btn-block">등록하기</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openAddMemberModal() {
+        document.getElementById('addMemberModal').style.display = 'block';
+        resetModal();
+    }
+
+    function closeModal() {
+        document.getElementById('addMemberModal').style.display = 'none';
+    }
+
+    function resetModal() {
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('addMemberForm').reset();
+    }
+
+    async function handleFileSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const response = await fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+
+            if (data.url) {
+                document.getElementById('photoUrl').value = data.url;
+                document.getElementById('previewImg').src = data.url;
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            }
+        } catch (error) {
+            alert('업로드 실패: ' + error);
+        }
+    }
+
+    async function submitMember(event) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+
+        // Convert to JSON
+        const data = Object.fromEntries(formData.entries());
+        // Fix numbers
+        data.age = parseInt(data.age);
+        if (data.height) data.height = parseInt(data.height);
+
+        // Defaults
+        data.status = "active";
+        data.tags = [];
+
+        try {
+            const response = await fetch('/api/members', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('회원이 등록되었습니다.');
+                window.location.reload();
+            } else {
+                alert('등록 실패');
+            }
+        } catch (error) {
+            alert('오류 발생: ' + error);
+        }
+    }
+
+    // Close modal on click outside
+    window.onclick = function (event) {
+        if (event.target == document.getElementById('addMemberModal')) {
+            closeModal();
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Recommendation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            padding: 3rem 1rem;
+            color: white;
+        }
+
+        .avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 2px solid white;
+        }
+
+        .nickname {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background-color: #e5e7eb;
+            margin: 0;
+        }
+
+        .info-item {
+            background-color: white;
+            padding: 1.5rem 1rem;
+        }
+
+        .label {
+            display: block;
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .value {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 1.125rem;
+        }
+
+        .tags-container {
+            padding: 2rem 1.5rem;
+            background-color: white;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #f3f4f6;
+            color: #4b5563;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="profile-card">
+        <div class="card-header">
+            <div class="avatar-placeholder">✨</div>
+            <h1 class="nickname">{{ member.nickname }}</h1>
+            <p>{{ member.age }}세 / {{ member.gender }}</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">지역</span>
+                <span class="value">{{ member.location }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">직업</span>
+                <span class="value">{{ member.job }}</span>
+            </div>
+            {% if member.mbti %}
+            <div class="info-item">
+                <span class="label">MBTI</span>
+                <span class="value">{{ member.mbti }}</span>
+            </div>
+            {% endif %}
+            <div class="info-item">
+                <span class="label">검증</span>
+                <span class="value">✅ 완료</span>
+            </div>
+        </div>
+        <div class="tags-container">
+            {% for tag in member.tags %}
+            <span class="tag">#{{ tag }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+{
+  "members": [
+    {
+      "id": "cfa8fff2-b20a-4de6-a22b-8cca955abf1f",
+      "name": "김철수",
+      "nickname": "철수",
+      "age": 32,
+      "gender": "남성",
+      "location": "서울 강남",
+      "job": "삼성전자 연구원",
+      "mbti": "ISTJ",
+      "tags": [
+        "성실함",
+        "키큼"
+      ],
+      "status": "active",
+      "private_notes": null,
+      "created_at": "2025-12-16T04:07:58.232376"
+    },
+    {
+      "id": "3128f1d5-6c25-4294-b7c3-e80f98aaf685",
+      "name": "이영희",
+      "nickname": "영희",
+      "age": 29,
+      "gender": "여성",
+      "location": "부산 해운대",
+      "job": "공립학교 교사",
+      "mbti": "ENFP",
+      "tags": [
+        "다정함",
+        "애교많음"
+      ],
+      "status": "active",
+      "private_notes": null,
+      "created_at": "2025-12-16T04:07:58.232386"
+    },
+    {
+      "id": "25bb03db-3c2b-44fd-9ccd-1ce325d40a9b",
+      "name": "박민수",
+      "nickname": "민수",
+      "age": 35,
+      "gender": "남성",
+      "location": "서울 마포",
+      "job": "대형 로펌 변호사",
+      "mbti": null,
+      "tags": [
+        "지적임",
+        "능력남"
+      ],
+      "status": "matching",
+      "private_notes": null,
+      "created_at": "2025-12-16T04:07:58.232389"
+    }
+  ],
+  "matches": [
+    {
+      "id": "912ce611-4980-43f7-a7d3-f28ffb6d4c46",
+      "source_member_id": "cfa8fff2-b20a-4de6-a22b-8cca955abf1f",
+      "target_member_id": "3128f1d5-6c25-4294-b7c3-e80f98aaf685",
+      "status": "proposed",
+      "created_at": "2025-12-16T04:07:58.234594",
+      "updated_at": "2025-12-16T04:07:58.234595"
+    }
+  ]
+}

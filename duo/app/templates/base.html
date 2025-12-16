@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Matchmaking Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <a href="/">✨ MatchMaker</a>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-item">대시보드</a>
+                <a href="/members" class="nav-item">회원 갤러리</a>
+                <a href="/workflow" class="nav-item">매칭 보드</a>
+            </div>
+            <div class="nav-profile">
+                <span class="avatar">👑</span>
+                <span class="role">Premium Admin</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
